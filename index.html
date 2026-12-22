@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7fa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="Her gün yeni bir hamle. Kitapların, hayallerin ve küçük adımlarınla büyüyen kişisel adan.">
+  <title>MAT — Her gün yeni bir hamle</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 1Z"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 5c-3-3-6-1-8 1-2-2-5-4-8-1-5 5 3 11 8 15 5-4 13-10 8-15Z"/></symbol>
+    </defs>
+  </svg>
+  <noscript><p class="notice">MAT için JavaScript açık olmalı. Safari ayarlarından JavaScript’i etkinleştir.</p></noscript>
+  <div id="storage-error" class="notice error" role="alert" hidden></div>
+  <header class="app-header">
+    <a class="brand" href="#home" aria-label="MAT ana sayfa"><span class="brand-mark">m<span>✦</span></span><span>MAT<small>HER GÜN YENİ BİR HAMLE.</small></span></a>
+    <button class="icon-button" data-view="settings" aria-label="Ayarlar"><svg class="icon"><use href="#i-settings"/></svg></button>
+  </header>
+
+  <main id="main">
+    <section id="view-home" class="view" aria-labelledby="home-heading">
+      <div class="welcome-row"><span id="greeting">Merhaba ✦</span><span id="today-label" class="date-label"></span></div>
+      <h1 id="home-heading">Küçük bir hamle,<br><em>yepyeni bir dünya.</em></h1>
+      <p class="intro">Kendi hızında, kendi hikâyende. Burası senin adan.</p>
+
+      <div class="home-grid">
+        <section class="island-card" aria-label="Kişisel adam">
+          <div class="island-top"><span class="pill"><span class="live-dot"></span> HAYAL ADASI</span><span class="island-level" id="island-level">İlk kıvılcım</span></div>
+          <div class="island-art" id="island-art" data-stage="0">
+            <svg viewBox="0 0 620 430" role="img" aria-label="Pembe gökyüzünde, kitap köşesi ve yol arkadaşı bulunan fantastik ada">
+              <defs>
+                <linearGradient id="land" x2=".2" y2="1"><stop stop-color="#ffb3cf"/><stop offset="1" stop-color="#db5a8d"/></linearGradient>
+                <linearGradient id="rock" x2=".5" y2="1"><stop stop-color="#a73e80"/><stop offset="1" stop-color="#613665"/></linearGradient>
+                <linearGradient id="roof" x2="1" y2="1"><stop stop-color="#ff607e"/><stop offset="1" stop-color="#c62856"/></linearGradient>
+              </defs>
+              <circle cx="459" cy="90" r="51" fill="#fff1d5" opacity=".85"/>
+              <g fill="#fff" opacity=".65"><path d="M60 98q7-20 25-13 6-24 26-14 13-5 21 12 20-1 20 15Z"/><path d="M451 164q9-17 22-10 7-19 24-15 18 0 21 18 17-2 20 11h-87Z"/><path d="M145 50q6-13 17-8 5-14 18-10 10 1 14 13 12 0 14 10h-63Z"/></g>
+              <g fill="#fff3fa"><path d="m340 62 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><path d="m103 189 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><circle cx="395" cy="40" r="3"/><circle cx="538" cy="223" r="4"/><circle cx="215" cy="101" r="3"/></g>
+              <ellipse cx="309" cy="389" rx="148" ry="14" fill="#aa5489" opacity=".15"/>
+              <path d="m120 263 35 48 86 40 67 31 62-25 67-37 58-57Z" fill="url(#rock)"/>
+              <path d="m155 282 64 17 22 52-52-33Z" fill="#c36298"/><path d="m308 310 15 65 47-18 6-66Z" fill="#8e3a77"/>
+              <ellipse cx="308" cy="250" rx="197" ry="70" fill="#f27dab"/>
+              <ellipse cx="308" cy="238" rx="197" ry="70" fill="url(#land)"/>
+              <path d="M248 212q47 2 61 20t81 33" fill="none" stroke="#ffe5cd" stroke-width="23" stroke-linecap="round"/>
+              <path d="M252 211q48 2 59 20t80 32" fill="none" stroke="#fff4df" stroke-width="13" stroke-linecap="round"/>
+              <g class="island-library">
+                <path d="M180 164h95v75q-44 17-95-3Z" fill="#ffe8d8"/>
+                <path d="m168 169 58-53 61 53Z" fill="url(#roof)"/>
+                <path d="m226 116 61 53h-24l-48-43Z" fill="#b82351"/>
+                <path d="M194 188q0-16 14-16t14 16v41h-28Z" fill="#ae547c"/>
+                <path d="M238 186h22v23h-22Z" fill="#ffb35a" stroke="#fff7e3" stroke-width="4"/>
+                <path d="M249 175v45m-13-23h29" stroke="#fff7e3" stroke-width="3"/>
+                <rect x="188" y="238" width="89" height="7" rx="3" fill="#d3547f"/>
+                <g stroke-width="5"><path d="M197 190v24" stroke="#fa7a99"/><path d="M204 185v29" stroke="#f1c463"/><path d="M212 190v24" stroke="#b8b8dc"/></g>
+                <path d="m219 149 7-9 8 9-8 9Z" fill="#ffe8bb"/>
+              </g>
+              <g><path d="M146 226v-57" stroke="#895469" stroke-width="8" stroke-linecap="round"/><path d="M146 191q-42-5-26-37 2-27 26-18 30-7 31 23 5 30-31 32Z" fill="#e33877"/><path d="M145 178q-25-5-14-28" fill="none" stroke="#ff7aaf" stroke-width="9" stroke-linecap="round"/></g>
+              <g><path d="M447 227v-70" stroke="#895469" stroke-width="7" stroke-linecap="round"/><path d="M447 190q-34-11-25-34-1-24 24-28 31 8 29 32 7 22-28 30Z" fill="#e93b71"/><path d="M446 173q-19-11-12-24" stroke="#ff8cb5" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+              <g class="island-compass"><path d="M373 235v-43" stroke="#79445e" stroke-width="6"/><path d="M352 191h46l12 10-12 10h-46Z" fill="#fff1d9"/><path d="M374 182v-22" stroke="#79445e" stroke-width="5"/><path d="m377 158 34 9-34 10Z" fill="#e73867"/><circle cx="374" cy="243" r="15" fill="#ffce8f"/><path d="m374 232 4 10-4 10-4-10Z" fill="#a75372"/></g>
+              <g class="island-flowers" fill="#fff0b9"><path d="M188 271v-18m-6 8h12M430 267v-18m-6 8h12M401 283v-18m-6 8h12" stroke="#a26c7c" stroke-width="3"/><circle cx="188" cy="252" r="7"/><circle cx="430" cy="249" r="7"/><circle cx="401" cy="265" r="7"/><circle cx="163" cy="254" r="4"/><circle cx="418" cy="281" r="4"/></g>
+              <g class="island-creature">
+                <ellipse cx="304" cy="273" rx="27" ry="7" fill="#a64576" opacity=".3"/>
+                <path d="M279 245q-2-29 24-31 26 2 25 31l-4 21q-5 12-15 2-11 12-20 1Z" fill="#342335"/>
+                <path d="m287 218-9-21 21 11 10-19 7 26Z" fill="#ee376f"/>
+                <ellipse cx="293" cy="240" rx="4" ry="6" fill="#fff1e7"/><ellipse cx="313" cy="240" rx="4" ry="6" fill="#fff1e7"/>
+                <path d="M299 251q4 4 8 0" fill="none" stroke="#ff96bb" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="284" cy="249" r="4" fill="#ed4b85"/><circle cx="322" cy="249" r="4" fill="#ed4b85"/>
+              </g>
+              <g fill="#ffefc9"><path d="m343 194 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="m269 291 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
+            </svg>
+          </div>
+          <div class="island-caption"><div><span class="small-label">BİRLİKTE BÜYÜYORUZ</span><p id="milestone-label">Okuma köşesine 20 XP kaldı</p></div><button class="icon-button light" id="island-info" aria-label="Ada gelişimini incele"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+          <div class="progress-track" role="progressbar" aria-label="Ada gelişimi" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" id="island-progress"><span id="island-progress-fill"></span></div>
+        </section>
+
+        <div class="home-side">
+          <section class="companion-card">
+            <img src="./assets/creature.svg" width="90" height="98" alt="Pembe taçlı, minik siyah MAT yol arkadaşın">
+            <div><span class="small-label">YOL ARKADAŞINDAN</span><p id="companion-message">Bir kitapta yeni bir dünya, bir hayalde yeni bir yol. Bugün hangisi sana iyi gelir?</p><span class="tiny-note">Aceleye gerek yok.</span></div>
+          </section>
+          <div class="stats-row"><div class="stat"><svg class="icon"><use href="#i-spark"/></svg><strong id="xp-count">0 <small>XP</small></strong><span>Toplam gelişim</span></div><div class="stat"><svg class="icon"><use href="#i-book"/></svg><strong id="memory-count">0</strong><span>Biriken anı</span></div></div>
+          <section class="daily-section" aria-labelledby="daily-heading">
+            <div class="section-heading"><h2 id="daily-heading">Bugünün küçük adımları</h2><button class="text-button" data-view="tasks">Tümü <span aria-hidden="true">↗</span></button></div>
+            <div id="home-tasks" class="task-list"></div>
+            <button class="rest-button" id="rest-button"><svg class="icon"><use href="#i-heart"/></svg> Bugün biraz yavaşlayalım</button>
+          </section>
+        </div>
+      </div>
+      <div class="bottom-note"><span aria-hidden="true">✦</span> Bir yerlere yetişmek zorunda değilsin. Bu yolculuk senin.</div>
+    </section>
+
+    <section id="view-tasks" class="view" aria-labelledby="tasks-heading" hidden>
+      <span class="eyebrow">KÜÇÜK ADIMLAR, GERÇEK HAYAT</span><h1 id="tasks-heading" tabindex="-1">Bugün sana <em>ne iyi gelir?</em></h1>
+      <p class="intro">Görevlerini kendin seç. Bir gün ara vermek, ilerlemeni silmez.</p>
+      <div class="section-heading"><h2>Benim adımlarım</h2><button class="primary-button compact" id="add-task"><svg class="icon"><use href="#i-plus"/></svg> Yeni adım</button></div>
+      <div id="all-tasks" class="task-list"></div>
+      <p class="help-text">Tamamlanan her adım 10 XP kazandırır. Günlük görevler cihazının yerel tarihine göre yenilenir; tek seferlik görevler yalnızca bir kez ödüllendirilir. Görev kaldırmak kazanılmış XP’yi silmez.</p>
+    </section>
+
+    <section id="view-journal" class="view" aria-labelledby="journal-heading" hidden>
+      <span class="eyebrow">SENİN HİKÂYEN</span><h1 id="journal-heading" tabindex="-1">Bazı adımlar <em>hatırlanmaya değer.</em></h1>
+      <p class="intro">Gerçek adımlarından, küçük masalsı sayfalar. Yalnızca sen onayladığında.</p>
+      <div id="journal-list"></div>
+      <section class="pending-section"><h2>Anıya dönüştürebileceğin adımlar</h2><p class="help-text">Tamamlanan görevler otomatik olarak anı defterine eklenmez.</p><div id="pending-memories" class="task-list"></div></section>
+    </section>
+
+    <section id="view-settings" class="view" aria-labelledby="settings-heading" hidden>
+      <span class="eyebrow">SENİN ALANIN, SENİN KONTROLÜN</span><h1 id="settings-heading" tabindex="-1">Biraz da <em>sana göre.</em></h1>
+      <section class="settings-card"><h2>Sana nasıl hitap edelim?</h2><form id="profile-form"><label for="profile-name">İsim veya takma ad <span class="optional">(isteğe bağlı)</span></label><div class="input-row"><input id="profile-name" name="name" maxlength="40" autocomplete="nickname" placeholder="İsimsiz de güzel"><button class="primary-button" type="submit">Kaydet</button></div></form></section>
+      <section class="settings-card"><h2>Verilerin yalnızca bu cihazda</h2><p>Görevlerin, adın ve anıların bu tarayıcıda saklanır. Sunucuya veya yapay zekâ hizmetine gönderilmez. Eşinle veya başka biriyle otomatik paylaşılmaz.</p><p>Tarayıcı verilerini silmek ya da cihaz değiştirmek kayıtlarını kaybettirebilir. Düzenli yedek al; ana ekran uygulaması ve Safari arasında geçerken de yedeğini yanında tut.</p><div class="button-row"><button id="export-data" class="secondary-button">Yedeğimi indir</button><label class="secondary-button file-label" for="import-data">Yedekten geri yükle</label><input id="import-data" type="file" accept=".json,application/json" class="visually-hidden"></div><p class="help-text">Yedek dosyası şifreli değildir; kişisel kayıtların içerir. Güvendiğin bir yerde sakla.</p></section>
+      <section class="settings-card"><h2>iPhone’da yanında taşı</h2><ol><li>MAT’ın HTTPS adresini Safari’de aç.</li><li>Paylaş düğmesine, ardından <strong>Ana Ekrana Ekle</strong> seçeneğine dokun.</li><li>İlk açılışı internet bağlantısıyla tamamla.</li></ol><p id="offline-status" class="status-line" role="status">Çevrimdışı hazırlık kontrol ediliyor…</p><p class="help-text">Bu bir web uygulaması; App Store kurulumu gerekmez. Cihazın depolamayı temizlemesi durumunda yeniden internet bağlantısı gerekir.</p></section>
+      <section class="settings-card"><h2>Bu ilk sürüm hakkında</h2><p>MAT’ın konuşmaları ve anı metinleri hazır şablonlardan oluşur; serbest yapay zekâ sohbeti değildir. Hikâyedeki ada ve ışıklar kurgu, tamamladığın adımlar gerçektir.</p><p>Bildirim, giriş serisi, görev kaçırma cezası ve başkaları için takip ekranı yok. Her adım manuel onayına dayanır.</p></section>
+      <section class="settings-card danger-zone"><h2>Yeni bir sayfa</h2><p>Bu cihazdaki profil, görevler, XP ve anılar kalıcı olarak silinir. İndirilmiş yedek dosyaları otomatik silinmez.</p><button id="delete-data" class="danger-button">Bu cihazdaki tüm verileri sil</button></section>
+      <p class="version">MAT · İlk yolculuk · 0.1.0</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Ana gezinme">
+    <button data-view="home" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>Adam</span></button>
+    <button data-view="tasks"><svg class="icon"><use href="#i-spark"/></svg><span>Adımlarım</span></button>
+    <button data-view="journal"><svg class="icon"><use href="#i-book"/></svg><span>Anılarım</span></button>
+    <button data-view="settings"><svg class="icon"><use href="#i-settings"/></svg><span>Ayarlar</span></button>
+  </nav>
+
+  <dialog id="welcome-dialog" aria-labelledby="welcome-title">
+    <div class="onboarding-art"><img src="./assets/creature.svg" width="116" height="130" alt="MAT yol arkadaşın"><span aria-hidden="true">✦</span></div>
+    <span class="eyebrow">SANA AİT KÜÇÜK BİR DÜNYA</span>
+    <h2 id="welcome-title">Her hikâye bir<br><em>hamleyle başlar.</em></h2>
+    <p>Kitapların, görmek istediğin yerler ve kendine ayırdığın küçük anlar… Hepsine burada yer var.</p>
+    <form id="welcome-form"><label for="welcome-name">Sana nasıl hitap edelim? <span class="optional">(isteğe bağlı)</span></label><input id="welcome-name" maxlength="40" autocomplete="nickname" placeholder="İstersen adını yaz" value="MG"><p class="help-text">Yalnızca bu cihazda saklanır. İstediğinde değiştirebilir veya silebilirsin.</p><button class="primary-button full-width" type="submit">Adama ilk adım <svg class="icon"><use href="#i-arrow"/></svg></button></form>
+    <p class="welcome-footnote">Yarış yok. Ceza yok. Senin hızın var.</p>
+  </dialog>
+  <dialog id="task-dialog" aria-labelledby="task-dialog-title">
+    <button class="close-button" type="button" data-close aria-label="Kapat">×</button><span class="eyebrow">KENDİ YOLUNU ÇİZ</span><h2 id="task-dialog-title">Yeni bir küçük adım</h2>
+    <form id="task-form"><label for="task-title">Ne yapmak istersin?</label><input id="task-title" name="title" maxlength="100" required placeholder="Örneğin: Roma için gezi notları hazırla">
+      <label for="task-category">Hangi dünyadan?</label><select id="task-category" name="category"><option value="books">Kitaplar ve öğrenme</option><option value="travel">Seyahat ve keşif</option><option value="life">Kendime ayırdığım zaman</option></select>
+      <label for="task-repeat">Ne sıklıkla?</label><select id="task-repeat" name="repeat"><option value="once">Bir kez</option><option value="daily">Her gün, istersem</option></select>
+      <p class="help-text">Küçük, yapılabilir bir adım seç. Bu bir zorunluluk değil.</p><button class="primary-button full-width" type="submit">Adımı ekle</button></form>
+  </dialog>
+  <dialog id="memory-dialog" aria-labelledby="memory-dialog-title">
+    <button class="close-button" type="button" data-close aria-label="Kapat">×</button><span class="eyebrow">KÜÇÜK BİR HATIRA</span><h2 id="memory-dialog-title">Bu anı kalsın mı?</h2><p id="memory-preview" class="story-preview"></p><p class="help-text">MAT yol arkadaşının ağzından, tamamladığın göreve dayanan masalsı bir şablon.</p>
+    <form id="memory-form"><label for="memory-note">Kendi notun <span class="optional">(isteğe bağlı)</span></label><textarea id="memory-note" rows="3" maxlength="500" placeholder="Bu adımdan sana ne kaldı?"></textarea><div class="button-row"><button class="primary-button" type="submit">Anılarıma ekle</button><button class="secondary-button" type="button" data-close>Şimdi değil</button></div></form>
+  </dialog>
+  <dialog id="info-dialog" aria-labelledby="info-title"><button class="close-button" type="button" data-close aria-label="Kapat">×</button><span class="eyebrow">KENDİ RİTMİNDE</span><h2 id="info-title"></h2><p id="info-body"></p><button class="primary-button full-width" type="button" data-close>Tamam</button></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title"></h2><p id="confirm-body"></p><div class="button-row"><button id="confirm-yes" class="danger-button">Onayla</button><button type="button" class="secondary-button" data-close>Vazgeç</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
