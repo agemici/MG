@@ -1,4 +1,5 @@
-const CACHE = "mat-shell-v4";
+const CACHE_VERSION = 5;
+const CACHE = `mat-shell-v${CACHE_VERSION}`;
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./core.js", "./cloud.js", "./cloud-config.js", "./vendor/supabase.js",
   "./vendor/supabase.LICENSE.txt",
@@ -13,7 +14,10 @@ self.addEventListener("install", (event) => {
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith("mat-shell-") && key !== CACHE).map((key) => caches.delete(key))))
+    caches.keys().then((keys) => Promise.all(keys.filter((key) => {
+      const version = /^mat-shell-v(\d+)$/.exec(key);
+      return version && Number(version[1]) < CACHE_VERSION;
+    }).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });
