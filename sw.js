@@ -1,4 +1,4 @@
-const CACHE = "mat-shell-v3";
+const CACHE = "mat-shell-v4";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./core.js", "./cloud.js", "./cloud-config.js", "./vendor/supabase.js",
   "./vendor/supabase.LICENSE.txt",
@@ -8,7 +8,8 @@ const ASSETS = [
 const assetURLs = new Set(ASSETS.map((path) => new URL(path, self.registration.scope).href));
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
+  event.waitUntil(caches.open(CACHE).then((cache) =>
+    cache.addAll(ASSETS.map((path) => new Request(new URL(path, self.registration.scope), { cache: "reload" })))));
 });
 self.addEventListener("activate", (event) => {
   event.waitUntil(
