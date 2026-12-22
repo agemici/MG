@@ -115,6 +115,11 @@ label:not(.file-label) { display:block; font-size:12px; font-weight:650; margin:
 input,select,textarea { width:100%; min-height:46px; border:1px solid #e5cad8; color:var(--ink); background:#fffbfd; padding:11px 13px; border-radius:12px; font-size:16px; }
 textarea { resize:vertical; }
 .file-label { cursor:pointer; }
+.check-label { display:flex!important; align-items:center; gap:12px; }
+.check-label input { width:22px; min-height:22px; flex-shrink:0; }
+.shared-art { max-width:430px; margin:auto; background:#ffedf5; border-radius:20px; }
+#shared-tasks { margin:20px 0; }
+#account-email { overflow-wrap:anywhere; }
 .status-line { background:#fff2f7; padding:12px; border-radius:12px; }
 .danger-zone { background:#fff9fa; }
 .version { text-align:center; font-size:11px; color:var(--muted); }

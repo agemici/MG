@@ -1,6 +1,7 @@
-const CACHE = "mat-shell-v1";
+const CACHE = "mat-shell-v3";
 const ASSETS = [
-  "./", "./index.html", "./styles.css", "./app.js", "./core.js",
+  "./", "./index.html", "./styles.css", "./app.js", "./core.js", "./cloud.js", "./cloud-config.js", "./vendor/supabase.js",
+  "./vendor/supabase.LICENSE.txt",
   "./manifest.webmanifest", "./assets/creature.svg", "./assets/icon.svg",
   "./assets/apple-touch-icon.png", "./assets/icon-192.png", "./assets/icon-512.png",
 ];

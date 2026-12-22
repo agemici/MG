@@ -30,6 +30,7 @@
   </svg>
   <noscript><p class="notice">MAT için JavaScript açık olmalı. Safari ayarlarından JavaScript’i etkinleştir.</p></noscript>
   <div id="storage-error" class="notice error" role="alert" hidden></div>
+  <div id="sync-banner" class="notice" role="status" hidden></div>
   <header class="app-header">
     <a class="brand" href="#home" aria-label="MAT ana sayfa"><span class="brand-mark">m<span>✦</span></span><span>MAT<small>HER GÜN YENİ BİR HAMLE.</small></span></a>
     <button class="icon-button" data-view="settings" aria-label="Ayarlar"><svg class="icon"><use href="#i-settings"/></svg></button>
@@ -112,7 +113,25 @@
       <p class="intro">Görevlerini kendin seç. Bir gün ara vermek, ilerlemeni silmez.</p>
       <div class="section-heading"><h2>Benim adımlarım</h2><button class="primary-button compact" id="add-task"><svg class="icon"><use href="#i-plus"/></svg> Yeni adım</button></div>
       <div id="all-tasks" class="task-list"></div>
-      <p class="help-text">Tamamlanan her adım 10 XP kazandırır. Günlük görevler cihazının yerel tarihine göre yenilenir; tek seferlik görevler yalnızca bir kez ödüllendirilir. Görev kaldırmak kazanılmış XP’yi silmez.</p>
+      <p id="daily-rule" class="help-text">Tamamlanan her adım 10 XP kazandırır. Günlük görevler cihazının yerel tarihine göre yenilenir; tek seferlik görevler yalnızca bir kez ödüllendirilir. Görev kaldırmak kazanılmış XP’yi silmez.</p>
+      <section id="shared-area" class="settings-card" hidden>
+        <span class="eyebrow">İKİ KİŞİ, ORTAK BİR HİKÂYE</span><h2>Ortak adamız</h2>
+        <div id="shared-art" class="island-art shared-art" data-stage="0"></div>
+        <p id="shared-summary"></p><p id="partner-progress"></p>
+        <div id="pairing-controls">
+          <button id="create-invite" class="secondary-button">Yeni davet kodu oluştur</button>
+          <label for="invite-code">Eşine ileteceğin kod (48 saat geçerli)</label><input id="invite-code" readonly autocomplete="off">
+          <p class="help-text">Yalnızca biriniz davet oluştursun. Yeni kod önceki kodu geçersiz kılar. Kod eşine ortak görev erişimi verir; özel anılarını açmaz.</p>
+          <form id="accept-invite-form"><label for="join-code">Sana gelen davet kodu</label><input id="join-code" required pattern="[0-9a-f]{32}" maxlength="32" autocomplete="off" autocapitalize="none"><button class="primary-button" type="submit">Ortak adaya katıl</button></form>
+        </div>
+        <div id="shared-tasks" class="task-list"></div>
+        <form id="shared-task-form" hidden>
+          <label for="shared-task-title">Birlikte yapacağınız küçük adım</label><input id="shared-task-title" required maxlength="100" placeholder="Örneğin: Birlikte bir gezi rotası seçelim">
+          <label for="shared-task-category">Hangi dünyadan?</label><select id="shared-task-category"><option value="books">Kitaplar ve öğrenme</option><option value="travel">Seyahat ve keşif</option><option value="life">Birlikte zaman</option></select>
+          <p class="help-text">İlk sürümde ortak görevler tek seferliktir. Herkes kendi onayında 10 kişisel XP kazanır; ikiniz tamamladığınızda ortak ada bir kez 10 XP alır. Kayıtlar açıkken yaklaşık 15 saniyede bir yenilenir.</p>
+          <button class="primary-button" type="submit">Ortak adım ekle</button>
+        </form>
+      </section>
     </section>
 
     <section id="view-journal" class="view" aria-labelledby="journal-heading" hidden>
@@ -124,12 +143,20 @@
 
     <section id="view-settings" class="view" aria-labelledby="settings-heading" hidden>
       <span class="eyebrow">SENİN ALANIN, SENİN KONTROLÜN</span><h1 id="settings-heading" tabindex="-1">Biraz da <em>sana göre.</em></h1>
+      <section class="settings-card">
+        <h2>Hesabın ve ortak yolculuğun</h2><p id="account-email">Cihaz modu</p>
+        <p id="account-status" class="status-line" role="status">Hesap kontrol ediliyor…</p>
+        <div class="button-row"><button id="sign-in" class="primary-button">Google ile giriş yap</button><button id="refresh-cloud" class="secondary-button" hidden>Hesabımı yenile</button><button id="sign-out" class="secondary-button" hidden>Çıkış yap · cihaz moduna dön</button></div>
+        <p class="help-text">Şimdilik yalnızca davetli test hesapları. Gmail mesajlarına erişilmez. Aynı Google hesabıyla telefon ve bilgisayarda aynı kayıtları görürsün. Ortak ada Adımlarım bölümündedir.</p>
+        <div id="initialize-account" hidden><h2>İlk hesabını nasıl başlatalım?</h2><p>Bu cihazdaki kayıt kendiliğinden taşınmaz. Kayıt ablanın telefonundaysa aktarımı o telefondan yap. Bir hesap başlatıldıktan sonra mevcut kayıt üzerine yedek yüklenmez.</p><div class="button-row"><button id="start-empty" class="secondary-button">Boş hesapla başla</button><button id="migrate-local" class="primary-button">Yerel yedek indir ve aktarımı incele</button></div></div>
+        <div id="account-sharing" hidden><label class="check-label"><input id="share-progress" type="checkbox"> Kişisel toplam XP ve ada aşamam eşime görünsün</label><p class="help-text">Varsayılan olarak kapalıdır. Anıların ve notların bu tercihten bağımsız olarak özeldir.</p></div>
+      </section>
       <section class="settings-card"><h2>Sana nasıl hitap edelim?</h2><form id="profile-form"><label for="profile-name">İsim veya takma ad <span class="optional">(isteğe bağlı)</span></label><div class="input-row"><input id="profile-name" name="name" maxlength="40" autocomplete="nickname" placeholder="İsimsiz de güzel"><button class="primary-button" type="submit">Kaydet</button></div></form></section>
-      <section class="settings-card"><h2>Verilerin yalnızca bu cihazda</h2><p>Görevlerin, adın ve anıların bu tarayıcıda saklanır. Sunucuya veya yapay zekâ hizmetine gönderilmez. Eşinle veya başka biriyle otomatik paylaşılmaz.</p><p>Tarayıcı verilerini silmek ya da cihaz değiştirmek kayıtlarını kaybettirebilir. Düzenli yedek al; ana ekran uygulaması ve Safari arasında geçerken de yedeğini yanında tut.</p><div class="button-row"><button id="export-data" class="secondary-button">Yedeğimi indir</button><label class="secondary-button file-label" for="import-data">Yedekten geri yükle</label><input id="import-data" type="file" accept=".json,application/json" class="visually-hidden"></div><p class="help-text">Yedek dosyası şifreli değildir; kişisel kayıtların içerir. Güvendiğin bir yerde sakla.</p></section>
+      <section class="settings-card"><h2 id="storage-title">Verilerin yalnızca bu cihazda</h2><p id="storage-copy">Görevlerin, adın ve anıların bu tarayıcıda saklanır. Hesaba aktarmayı açıkça onaylamadan buluta gönderilmez.</p><p>Tarayıcı verilerini silmek yerel kayıtlarını kaybettirebilir. Düzenli yedek al. Ücretsiz bulut projesi hareketsizlikte duraklayabilir; otomatik veritabanı yedeği dahil değildir.</p><div class="button-row"><button id="export-data" class="secondary-button">Kişisel yedeğimi indir</button><label id="import-label" class="secondary-button file-label" for="import-data">Yedekten geri yükle</label><input id="import-data" type="file" accept=".json,application/json" class="visually-hidden"></div><p class="help-text">Yedek dosyası şifreli değildir; kişisel kayıtlarını içerir, eşleşmeyi ve ortak adayı içermez. Ortak görev XP’si içeren hesap yedeği başka bulut hesabına aktarılamaz. Güvendiğin bir yerde sakla.</p></section>
       <section class="settings-card"><h2>iPhone’da yanında taşı</h2><ol><li>MAT’ın HTTPS adresini Safari’de aç.</li><li>Paylaş düğmesine, ardından <strong>Ana Ekrana Ekle</strong> seçeneğine dokun.</li><li>İlk açılışı internet bağlantısıyla tamamla.</li></ol><p id="offline-status" class="status-line" role="status">Çevrimdışı hazırlık kontrol ediliyor…</p><p class="help-text">Bu bir web uygulaması; App Store kurulumu gerekmez. Cihazın depolamayı temizlemesi durumunda yeniden internet bağlantısı gerekir.</p></section>
       <section class="settings-card"><h2>Bu ilk sürüm hakkında</h2><p>MAT’ın konuşmaları ve anı metinleri hazır şablonlardan oluşur; serbest yapay zekâ sohbeti değildir. Hikâyedeki ada ve ışıklar kurgu, tamamladığın adımlar gerçektir.</p><p>Bildirim, giriş serisi, görev kaçırma cezası ve başkaları için takip ekranı yok. Her adım manuel onayına dayanır.</p></section>
       <section class="settings-card danger-zone"><h2>Yeni bir sayfa</h2><p>Bu cihazdaki profil, görevler, XP ve anılar kalıcı olarak silinir. İndirilmiş yedek dosyaları otomatik silinmez.</p><button id="delete-data" class="danger-button">Bu cihazdaki tüm verileri sil</button></section>
-      <p class="version">MAT · İlk yolculuk · 0.1.0</p>
+      <p class="version">MAT · Ortak yolculuk önizlemesi · 0.2.0 · <a href="./vendor/supabase.LICENSE.txt" target="_blank" rel="noopener">Açık kaynak lisansları</a></p>
     </section>
   </main>
 
@@ -147,6 +174,7 @@
     <p>Kitapların, görmek istediğin yerler ve kendine ayırdığın küçük anlar… Hepsine burada yer var.</p>
     <form id="welcome-form"><label for="welcome-name">Sana nasıl hitap edelim? <span class="optional">(isteğe bağlı)</span></label><input id="welcome-name" maxlength="40" autocomplete="nickname" placeholder="İstersen adını yaz" value="MG"><p class="help-text">Yalnızca bu cihazda saklanır. İstediğinde değiştirebilir veya silebilirsin.</p><button class="primary-button full-width" type="submit">Adama ilk adım <svg class="icon"><use href="#i-arrow"/></svg></button></form>
     <p class="welcome-footnote">Yarış yok. Ceza yok. Senin hızın var.</p>
+    <button id="welcome-sign-in" class="secondary-button full-width" type="button">Zaten hesabım var · Google ile giriş</button>
   </dialog>
   <dialog id="task-dialog" aria-labelledby="task-dialog-title">
     <button class="close-button" type="button" data-close aria-label="Kapat">×</button><span class="eyebrow">KENDİ YOLUNU ÇİZ</span><h2 id="task-dialog-title">Yeni bir küçük adım</h2>
